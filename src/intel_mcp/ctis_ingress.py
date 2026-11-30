@@ -1,6 +1,6 @@
-"""Route TrialAgents CTIS's public Claude MCP paths on mcp.trialagents.com to the shared web process.
+"""Route TrialAgents CTIS's public Claude and ChatGPT MCP paths on mcp.trialagents.com to the shared web process.
 
-The CTIS MCP server runs inside the web service (tarous89/intel_agent_app, /ctis/claude). This forwards the
+The CTIS MCP server runs inside the web service (tarous89/intel_agent_app, /ctis/claude and /ctis/chatgpt). This forwards the
 exact public paths there, as Pipeline's ingress does, and leaves every other path to the shared MCP app.
 """
 from http.cookiejar import CookieJar, DefaultCookiePolicy
@@ -12,10 +12,12 @@ from starlette.responses import Response, StreamingResponse
 
 CLAUDE_RESOURCE = "/ctis/claude"
 CLAUDE_DISCOVERY = "/.well-known/oauth-protected-resource/ctis/claude"
-RESOURCES = {CLAUDE_RESOURCE}
-DISCOVERIES = {CLAUDE_DISCOVERY}
+CHATGPT_RESOURCE = "/ctis/chatgpt"
+CHATGPT_DISCOVERY = "/.well-known/oauth-protected-resource/ctis/chatgpt"
+RESOURCES = {CLAUDE_RESOURCE, CHATGPT_RESOURCE}
+DISCOVERIES = {CLAUDE_DISCOVERY, CHATGPT_DISCOVERY}
 UPSTREAM = "http://intel-agent-app:10000"
-# The workspace inside Claude uploads files up to 8 MB through the MCP connection, sent as base64 in JSON.
+# The workspace inside Claude or ChatGPT uploads files up to 8 MB through the MCP connection, sent as base64 in JSON.
 MAX_BODY = 12_000_000
 REQUEST_HEADERS = {
     "accept", "authorization", "content-type", "mcp-protocol-version",
