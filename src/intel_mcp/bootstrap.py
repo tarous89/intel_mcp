@@ -74,7 +74,8 @@ register_report_dataset(server.mcp, server.settings, _authorized)
 # so the production entrypoint contains the public MCP and private app boundaries.
 app = server.build_app()
 from .ctis_ingress import CtisIngress
-app = CtisIngress(app)
+from .outsource_ingress import OutsourceIngress
+app = CtisIngress(OutsourceIngress(app))
 
 
 def main() -> None:
