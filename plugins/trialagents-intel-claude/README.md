@@ -40,4 +40,4 @@ Results describe recorded clinical-trial registry data (EU CTIS). Trial particip
 - Privacy policy: https://trialagents.com/privacy-policy
 - Terms of service: https://trialagents.com/terms-of-service
 - Documentation: https://intel.trialagents.com/mcp
-- Support: intel@trialagents.com
+- Support: contact@trialagents.com
