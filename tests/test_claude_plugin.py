@@ -87,4 +87,4 @@ def test_readme_states_people_data_source_basis_and_opt_out():
     section = readme.split('## People named in results: sources, legal basis and opt-out', 1)[1].split('\n## ', 1)[0]
     assert 'Clinical Trials Information System (CTIS)' in section
     assert 'Article 6(1)(f) GDPR' in section
-    assert 'intel@trialagents.com' in section and 'Remove my details' in section
+    assert 'contact@trialagents.com' in section and 'Remove my details' in section

@@ -29,7 +29,7 @@ Results can name principal investigators, site contacts and CRO or sponsor conta
 
 - **Where the data comes from:** only public trial records in the EU Clinical Trials Information System (CTIS), which the European Medicines Agency publishes under the Clinical Trials Regulation (EU) No 536/2014. TrialAgents does not buy contact lists, scrape other websites or infer missing contact details. Contact details are masked by default and shown only when a user explicitly asks for them.
 - **Legal basis:** Atlas Consulting, which operates TrialAgents, holds these professional details on the basis of legitimate interests (Article 6(1)(f) GDPR): helping sponsors and clinical-operations teams find investigators, sites and CROs using information the EU already publishes for clinical-trial transparency.
-- **How to opt out:** if you are named in a trial record and want your name or contact details removed from TrialAgents results, email intel@trialagents.com with the subject "Remove my details" and the name and email address shown. You can also object to this processing or ask for access or correction at the same address, or write to Atlas Consulting, Grunewaldstr. 12, 10823 Berlin, Germany. Removal applies to TrialAgents; it does not change the official CTIS record.
+- **How to opt out:** if you are named in a trial record and want your name or contact details removed from TrialAgents results, email contact@trialagents.com with the subject "Remove my details" and the name and email address shown. You can also object to this processing or ask for access or correction at the same address, or write to Atlas Consulting, Grunewaldstr. 12, 10823 Berlin, Germany. Removal applies to TrialAgents; it does not change the official CTIS record.
 
 ## Data and privacy
 
