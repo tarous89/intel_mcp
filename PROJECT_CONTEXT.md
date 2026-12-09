@@ -1,3 +1,7 @@
+# Claude plugin people-data disclosure and rename — 2026-12-09
+
+The directory refused 0.1.10 (ea61ed3): the product returns named people's business contact channels, and the listing, README and tool descriptions did not state the data source, the legal basis and how a listed person opts out (a privacy-policy link alone was not counted). 0.1.11 adds a README section "People named in results: sources, legal basis and opt-out": public EU CTIS records only, masked by default; legitimate interests (Article 6(1)(f) GDPR) as drafted, pending owner confirmation; removal by email to intel@trialagents.com (subject "Remove my details") or post to Atlas Consulting. Owner renamed the plugin displayName to "TrialAgents Intel" and asked for the ChatGPT plugin's descriptions: manifest description is the ChatGPT description, README intro is the ChatGPT longDescription. Plugin name `trialagents` (skill namespace) unchanged. Server, tools, ChatGPT plugin and App unchanged; the website privacy policy does not yet state a legal basis.
+
 # Claude plugin author — 2026-11-08
 
 Owner chose author.name "TrialAgents" for the Claude plugin (0.1.9); the README still names Atlas Consulting as operator. ChatGPT plugin publisher (Atlas Consulting) unchanged.

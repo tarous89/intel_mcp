@@ -1,8 +1,8 @@
 {
   "name": "trialagents",
-  "displayName": "TrialAgents - European Clinical Trial Intelligence",
-  "version": "0.1.10",
-  "description": "Find and compare clinical sites, principal investigators and CROs across Europe, review trial protocols, and build charts and reports in an interactive workspace inside Claude.",
+  "displayName": "TrialAgents Intel",
+  "version": "0.1.11",
+  "description": "Find and compare CROs, clinical sites, principal investigators, and clinical trial protocols across Europe.",
   "icon": ".claude-plugin/icon.png",
   "author": {
     "name": "TrialAgents",

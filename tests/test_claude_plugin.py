@@ -75,3 +75,16 @@ def test_icon_is_small_and_has_no_shell_like_byte_runs():
     for pattern in (rb'(curl|wget|iwr|irm|iex|powershell|bash)', rb'\|\s*(ba|z|da|k)?sh', rb'\bsh\b',
                     rb'sh\s*-c', rb'\$\(', rb'https?:', rb'/bin/', rb'eval', rb'exec', rb'base64', rb'chmod'):
         assert not re.search(pattern, data, re.I), pattern
+
+
+def test_readme_states_people_data_source_basis_and_opt_out():
+    # Directory policy: a product returning named people's business contacts must
+    # state where the data comes from, the legal basis, and how to opt out.
+    manifest = json.loads((CLAUDE / '.claude-plugin/plugin.json').read_text())
+    assert manifest['displayName'] == 'TrialAgents Intel'
+    readme = (CLAUDE / 'README.md').read_text()
+    assert readme.startswith('# TrialAgents Intel\n')
+    section = readme.split('## People named in results: sources, legal basis and opt-out', 1)[1].split('\n## ', 1)[0]
+    assert 'Clinical Trials Information System (CTIS)' in section
+    assert 'Article 6(1)(f) GDPR' in section
+    assert 'intel@trialagents.com' in section and 'Remove my details' in section
