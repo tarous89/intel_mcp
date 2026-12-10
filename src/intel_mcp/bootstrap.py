@@ -75,7 +75,8 @@ register_report_dataset(server.mcp, server.settings, _authorized)
 app = server.build_app()
 from .ctis_ingress import CtisIngress
 from .outsource_ingress import OutsourceIngress
-app = CtisIngress(OutsourceIngress(app))
+from .feasibility_ingress import FeasibilityIngress
+app = CtisIngress(OutsourceIngress(FeasibilityIngress(app)))
 
 
 def main() -> None:
