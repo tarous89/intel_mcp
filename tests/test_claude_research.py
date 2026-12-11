@@ -347,3 +347,17 @@ def _chatgpt_with_store(store):
     finally:
         research_server.ResearchStore = original
 
+
+
+def test_claude_text_states_people_data_source_basis_and_opt_out():
+    # Directory policy: a product returning named people's business contacts states, in its
+    # server and tool text too, where the data comes from, the legal basis and how to opt out.
+    text = claude_research.CLAUDE_INSTRUCTIONS
+    assert 'public EU CTIS records' in text and 'Article 6(1)(f) GDPR' in text
+    assert 'contact@trialagents.com' in text and 'Remove my details' in text
+    for name in ('rank_research_entities', 'prepare_research_workspace', 'publish_research_workspace'):
+        assert 'contact@trialagents.com' in TOOL_TEXT[name][1], name
+    # The ChatGPT endpoint text is not changed.
+    server, *_ = _chatgpt()
+    assert 'contact@trialagents.com' not in server._lowlevel_server.instructions
+    assert all('contact@trialagents.com' not in (t.description or '') for t in asyncio.run(server.list_tools()))

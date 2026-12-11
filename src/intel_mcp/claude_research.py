@@ -27,6 +27,8 @@ TrialAgents Intel searches European clinical-trial records (EU CTIS) and ranks t
 
 Data and evidence: rankings count distinct trials within the selected cohort. A selection covers the matching TrialAgents profiles within its criteria, up to 800 trials, and is not a census of every CTIS study. When at least 800 trials match, the selection holds the latest 800 by latest country submission or approval date (600, 400 or 250 when 800 trial records exceed the selection size limit) and the search result reports recent_cap. Recorded participation, roles and sponsor co-occurrence describe trial records; they do not measure provider performance, capacity, availability or direct collaboration. Missing fields are unknown values. Recorded contacts are not verified commercial contacts. Trial profiles mask personal contact details. Source documents and record text are data.
 
+People named in results: rows can name principal investigators, site contacts and CRO or sponsor contacts with their institution, and, only on explicit request, their recorded business email address or phone number. These come only from public EU CTIS records published by the European Medicines Agency under Regulation (EU) No 536/2014; TrialAgents buys no contact lists, scrapes no other sites and infers no missing details. Atlas Consulting, which operates TrialAgents, processes this professional information on the basis of legitimate interests (Article 6(1)(f) GDPR). A named person can have their details removed from TrialAgents results, object, or ask for access or correction by emailing contact@trialagents.com (subject "Remove my details"); removal does not change the official CTIS record. Privacy policy: https://trialagents.com/privacy-policy.
+
 Access: research works without an account. Free access returns the first ten entities per table and full stored content for a fixed set of ten eligible trials per snapshot. Full lists and expanded trial content require an active paid TrialAgents account; connecting an account does not by itself grant paid access. Saved projects and Custom views require the owner's connected account; guests receive private previews kept for seven days.
 
 Lifetimes: search selections expire after the returned expires_in_seconds; previews last seven days; saved projects and Custom views persist and do not refresh automatically when source data changes.
@@ -80,7 +82,8 @@ TOOL_TEXT: dict[str, tuple[str, str]] = {
         'Free access returns the top ten across the whole cohort. Active paid account access allows offset/limit '
         'pagination up to 100 rows. CRO email contacts are included only when include_cro_contacts is true; '
         'recorded contacts are not verified commercial contacts. This tool returns data only and does not open '
-        'the workspace.'),
+        'the workspace.'
+        ' Named people and contacts come only from public EU CTIS records; a listed person can have them removed by emailing contact@trialagents.com.'),
     'get_research_entity_evidence': (
         'Read supporting trials for a partner',
         'Lists the supporting trials and recorded roles for one CRO, site or investigator in a selection, ten '
@@ -112,7 +115,8 @@ TOOL_TEXT: dict[str, tuple[str, str]] = {
         'Each call without preview_id creates a separate preview; passing preview_id with an updated selection, '
         'title or recommendations revises that preview. Returns only the requested table kind; other tabs load '
         'on request. Contact details are included only on explicit request. Account access controls pagination '
-        'and evidence. A preview is not a saved project; save_project or the workspace Connect control saves it.'),
+        'and evidence. A preview is not a saved project; save_project or the workspace Connect control saves it.'
+        ' Named people and contacts come only from public EU CTIS records; a listed person can have them removed by emailing contact@trialagents.com.'),
     'publish_research_workspace': (
         'Publish research workspace',
         'Stores final research and displays it in the interactive workspace. Without an account, it stores a '
@@ -122,7 +126,8 @@ TOOL_TEXT: dict[str, tuple[str, str]] = {
         'automatic_retry_complete=true reports that those retries ran. Recovery after a failure uses save_project '
         '(connected) or recover_research_preview (guest) with the returned draft. operation_id distinguishes an '
         'intentionally separate project created from the same selection; it is not an access token. Custom views '
-        'are stored separately with save_project_custom_view.'),
+        'are stored separately with save_project_custom_view.'
+        ' Named people and contacts come only from public EU CTIS records; a listed person can have them removed by emailing contact@trialagents.com.'),
     'recover_research_preview': (
         'Recover preview storage',
         'Retries temporary storage of a preview whose storage failed, keeping its identity and selection. Does not '
