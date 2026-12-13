@@ -76,7 +76,8 @@ app = server.build_app()
 from .ctis_ingress import CtisIngress
 from .outsource_ingress import OutsourceIngress
 from .feasibility_ingress import FeasibilityIngress
-app = CtisIngress(OutsourceIngress(FeasibilityIngress(app)))
+from .fundraise_ingress import FundraiseIngress
+app = CtisIngress(OutsourceIngress(FeasibilityIngress(FundraiseIngress(app))))
 
 
 def main() -> None:
