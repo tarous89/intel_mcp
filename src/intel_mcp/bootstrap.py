@@ -78,7 +78,8 @@ from .outsource_ingress import OutsourceIngress
 from .feasibility_ingress import FeasibilityIngress
 from .fundraise_ingress import FundraiseIngress
 from .platform_ingress import PlatformIngress
-app = CtisIngress(OutsourceIngress(FeasibilityIngress(FundraiseIngress(PlatformIngress(app)))))
+from .lab_ingress import LabIngress
+app = CtisIngress(OutsourceIngress(FeasibilityIngress(FundraiseIngress(PlatformIngress(LabIngress(app))))))
 
 
 def main() -> None:
